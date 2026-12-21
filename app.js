@@ -578,7 +578,7 @@ void main() {
   // chin from the neck behind it.
   float bounce = max(dot(n, normalize(vec3(0.0, -0.85, 0.5))), 0.0);
   // Deeper interior, same rim: the silhouette is what makes it read as a person.
-  float light = 0.035 + 0.28 * key * key + 1.15 * rim + 0.55 * pow(bounce, 3.0);
+  float light = 0.02 + 0.22 * key * key + 1.45 * rim + 0.45 * pow(bounce, 3.0);
   // While a pattern is showing, the rest of the surface steps back for it.
   light *= 1.0 - 0.3 * max(max(uGrid, uRows), max(uBars, max(uThink, max(uVoice, uEyes))));
   light += glow + near * 0.45;
