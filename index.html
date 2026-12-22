@@ -324,6 +324,12 @@
   function reveal() { card.classList.add('is-live'); }
 
   async function start() {
+    /* Phones stay on the poster: no Spline runtime over mobile data. Coarse pointer plus a
+       narrow viewport, so a desktop is never gated however far it is zoomed. */
+    try {
+      if (window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 900) return;
+      if (navigator.connection && navigator.connection.saveData) return;
+    } catch (e) {}
     try {
       var mod = await import('https://cdn.jsdelivr.net/npm/@splinetool/runtime@2.0.258/build/runtime.js');
       var app = new mod.Application(canvas);
